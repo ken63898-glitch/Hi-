@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Birthday Surprise</title>
+    <style>
+        :root {
+            --cake-pink: #ff85a2;
+            --cake-dark: #f06292;
+            --cream: #fff5f8;
+        }
+
+        body {
+            margin: 0;
+            background-color: #2b0202;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        /* --- Velvet Curtains --- */
+        .curtains {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: repeating-linear-gradient(to right, #600 0%, #a00 5%, #600 10%);
+            z-index: -1;
+            box-shadow: inset 0 0 100px #000;
+        }
+        .left { left: 0; }
+        .right { right: 0; }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 4rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 4px 4px 0px #600;
+            opacity: 0;
+            animation: fadeIn 1s forwards 4s;
+            margin-bottom: 60px;
+        }
+
+        /* --- 3D Plate --- */
+        .plate {
+            width: 350px;
+            height: 40px;
+            background: radial-gradient(ellipse at top, #fff 60%, #ddd 100%);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* --- 3D Cake Layers --- */
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 1000px; /* Start way up */
+            border-radius: 10px 10px 40% 40% / 10px 10px 20% 20%;
+            box-shadow: inset -20px 0 30px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.3);
+            animation: dropRealistic 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67) forwards;
+        }
+
+        /* Bottom Layer: Strawberry Cream */
+        .bottom-layer {
+            width: 220px;
+            height: 100px;
+            background: linear-gradient(to right, var(--cake-pink), var(--cake-dark));
+            animation-delay: 0.5s;
+        }
+
+        /* Top Layer: Vanilla Pink */
+        .top-layer {
+            width: 150px;
+            height: 80px;
+            background: linear-gradient(to right, #f8bbd0, #f06292);
+            animation-delay: 1.8s;
+        }
+
+        /* Drip Effect (The "Alive" look) */
+        .drip {
+            position: absolute;
+            top: 15px;
+            width: 100%;
+            height: 25px;
+            background-image: radial-gradient(circle, var(--cream) 12px, transparent 13px);
+            background-size: 30px 40px;
+            filter: drop-shadow(0 4px 2px rgba(0,0,0,0.1));
+        }
+
+        /* --- Realistic Candle --- */
+        .candle-container {
+            animation-delay: 3s;
+        }
+
+        .candle {
+            width: 14px;
+            height: 50px;
+            background: linear-gradient(to right, #eee, #fff 50%, #ddd);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .flame {
+            width: 18px;
+            height: 24px;
+            background: radial-gradient(circle at 50% 100%, #fff, #ffeb3b 40%, #ff9800 60%, transparent);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -25px;
+            left: -2px;
+            filter: blur(1px);
+            animation: flicker 0.1s infinite alternate, glow 2s infinite;
+        }
+
+        /* --- Animations --- */
+        @keyframes dropRealistic {
+            0% { bottom: 1000px; transform: translateX(-50%) scaleY(1.2); }
+            85% { bottom: var(--land); transform: translateX(-50%) scaleY(1); }
+            92% { bottom: var(--land); transform: translateX(-50%) scaleY(0.8) scaleX(1.1); } /* Squish */
+            100% { bottom: var(--land); transform: translateX(-50%) scaleY(1) scaleX(1); }
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.2) translateY(-2px); opacity: 1; }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px #ff9800; }
+            50% { box-shadow: 0 0 40px #ff5722; }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="curtains left"></div>
+    <div class="curtains right"></div>
+
+    <div class="container">
+        <h1>HAPPY BIRTHDAY!</h1>
+        
+        <div class="plate">
+            <div class="layer bottom-layer" style="--land: 25px;">
+                <div class="drip"></div>
+            </div>
+            
+            <div class="layer top-layer" style="--land: 110px;">
+                <div class="drip" style="background-image: radial-gradient(circle, #fff 10px, transparent 11px);"></div>
+            </div>
+            
+            <div class="layer candle-container" style="--land: 185px;">
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Automatic Confetti Cannon
+        setTimeout(() => {
+            const colors = ['#ffd700', '#ff4081', '#00e5ff', '#fff'];
+            for (let i = 0; i < 100; i++) {
+                const conf = document.createElement('div');
+                conf.style.cssText = `
+                    position: absolute;
+                    width: 8px; height: 8px;
+                    background: ${colors[Math.floor(Math.random()*4)]};
+                    top: 60%; left: 50%;
+                    border-radius: 2px;
+                    z-index: 100;
+                `;
+                document.body.appendChild(conf);
+
+                conf.animate([
+                    { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${(Math.random()-0.5)*1200}px, ${(Math.random()-0.8)*800}px) rotate(${Math.random()*1000}deg)`, opacity: 0 }
+                ], {
+                    duration: 3000,
+                    easing: 'cubic-bezier(0, .9, .1, 1)'
+                });
+                setTimeout(() => conf.remove(), 3000);
+            }
+        }, 3800);
+    </script>
+</body>
+</html>
